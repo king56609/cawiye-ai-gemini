@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cawiye AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#eef4ff;font:16px Arial,sans-serif}main{max-width:760px;margin:35px auto;padding:20px}.panel{background:#151f32;border:1px solid #2a3952;border-radius:18px;padding:20px}h1{margin:0 0 8px;color:#70d6c3}.muted{color:#aab8cc}.chat{height:340px;overflow:auto;background:#0d1728;border-radius:12px;padding:14px;margin:18px 0}.msg{padding:11px 13px;border-radius:12px;margin:8px 0;white-space:pre-wrap;line-height:1.45}.user{background:#214d60;margin-left:12%}.bot{background:#263149;margin-right:12%}textarea{width:100%;min-height:85px;border:1px solid #40516c;border-radius:12px;background:#0d1728;color:white;padding:13px;font:inherit}button{margin-top:10px;background:#39bda5;color:#06231f;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px}button:disabled{opacity:.55}small{display:block;margin-top:12px;color:#aab8cc}
+</style></head>
+<body><main><section class="panel"><h1>Cawiye AI</h1><p class="muted">AI Assistant-kaaga</p>
+<div id="chat" class="chat"><div class="msg bot">Salaan! Waxaan ahay Cawiye AI. Maxaan kaa caawiyaa?</div></div>
+<textarea id="message" placeholder="Halkan ku qor su'aashaada..."></textarea><button id="send">Dir fariinta</button>
+<small>Ha gelin xog sir ah.</small></section></main>
+<script>
+const chat=document.getElementById('chat'),box=document.getElementById('message'),send=document.getElementById('send');
+function add(t,w){const d=document.createElement('div');d.className='msg '+w;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+async function submit(){const message=box.value.trim();if(!message)return;add(message,'user');box.value='';send.disabled=true;send.textContent='Sug...';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});const data=await r.json();add(data.reply||data.error||'Khalad ayaa dhacay.','bot')}catch(e){add('Server-ka lama xiriiri karo. Hubi backend-ka.','bot')}finally{send.disabled=false;send.textContent='Dir fariinta';box.focus()}}
+send.addEventListener('click',submit);box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
+</script></body></html>
